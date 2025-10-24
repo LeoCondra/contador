@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Contador de Cliques</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Contador de Cliques</h1>
+  <p>Clique no botão abaixo:</p>
+  <button onclick="clicar()">Clique aqui!</button>
+  <p>Total de cliques: <span id="contador">0</span></p>
+
+  <script>
+    async function atualizarContador() {
+      const res = await fetch('/contador');
+      const data = await res.json();
+      document.getElementById('contador').textContent = data.contador;
+    }
+
+    async function clicar() {
+      const res = await fetch('/clicar', { method: 'POST' });
+      const data = await res.json();
+      document.getElementById('contador').textContent = data.contador;
+    }
+
+    atualizarContador();
+  </script>
+</body>
+</html>
